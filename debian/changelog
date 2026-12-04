@@ -1,3 +1,10 @@
+svent-xfce (0.6.7) unstable; urgency=medium
+
+  * Keep 100000 lines of terminal scrollback plus a 256 MB pager history so
+    long outputs such as linPEAS and winPEAS stay available.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 08:50:00 -0500
+
 svent-xfce (0.6.6) unstable; urgency=medium
 
   * Restyle the kitty scrollbar like the Xfce terminal one: a gray handle on

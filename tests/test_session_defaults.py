@@ -175,6 +175,13 @@ class TerminalTests(unittest.TestCase):
         self.assertIn('scrollbar always', (ROOT / 'share/xfce-terminal/kitty-scrollbar.conf').read_text())
         self.assertEqual(terminal.MODERN_KITTY, '/opt/svent-kitty-0.43.1/kitty.app/bin/kitty')
 
+    def test_long_outputs_stay_in_the_scrollback(self):
+        text = (ROOT / 'share/xfce-terminal/kitty.conf').read_text()
+        lines = int(re.search(r'^scrollback_lines (\d+)$', text, re.M).group(1))
+        pager = int(re.search(r'^scrollback_pager_history_size (\d+)$', text, re.M).group(1))
+        self.assertGreaterEqual(lines, 100000)
+        self.assertGreaterEqual(pager, 256)
+
     def test_scrollbar_hugs_the_right_edge(self):
         text = (ROOT / 'share/xfce-terminal/kitty.conf').read_text()
         self.assertIn('window_padding_width 5 0 5 8', text)
