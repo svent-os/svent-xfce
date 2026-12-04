@@ -158,7 +158,10 @@ class TerminalTests(unittest.TestCase):
         self.assertIn(tool_terminal.SCROLLBAR_CONFIG, tool_arguments)
         text = (ROOT / 'share/xfce-terminal/kitty-scrollbar.conf').read_text()
         self.assertIn('scrollbar_gap 0.0', text)
-        self.assertIn('scrollbar_handle_color #873c3b', text)
+        self.assertIn('scrollbar_handle_color #5b6670', text)
+        self.assertIn('scrollbar_width 0.8', text)
+        self.assertIn('scrollbar_hover_width 0.8', text)
+        self.assertIn('scrollbar_hitbox_expansion 0.0', text)
         for line in text.splitlines():
             self.assertFalse(line.lstrip().startswith('#'))
 
