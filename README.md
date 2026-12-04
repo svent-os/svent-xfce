@@ -1,6 +1,6 @@
 # Svent XFCE
 
-Version 0.6.0 uses an independent XFCE layout with a full-width dark top panel,
+Version 0.6.1 uses an independent XFCE layout with a full-width dark top panel,
 searchable Whisker Applications menu, Firefox ESR, file manager, SventOS
 Terminal, three miniature workspaces, IP, tray, audio, power and a HH:MM clock.
 Super and Super+D open the searchable menu. Desktop icons are disabled.
@@ -13,7 +13,7 @@ previous properties. It does not change wallpaper or terminal settings.
 IP polling uses milliseconds: 2000 means two seconds. Interface priority is
 unchanged. Clicking the icon or address copies the current selected IP.
 SVENT_INTERFACE optionally fixes an interface. Individual ip commands time out.
-VPN interfaces use a lock shield icon.
+VPN interfaces use a white padlock icon.
 
 `panel/netwatch.py` runs in the session and watches wired and wireless links.
 When a link has carrier but no usable address for about nine seconds and

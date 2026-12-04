@@ -11,11 +11,11 @@ SAMPLES = 4
 THICKNESS = 1.5
 CORNER = 10
 
-ACTIVE_TITLE = (32, 38, 42)
-ACTIVE_LINE = (57, 66, 74)
-INACTIVE_TITLE = (25, 29, 34)
-INACTIVE_LINE = (42, 48, 54)
-INACTIVE_BUTTON = (72, 81, 90)
+ACTIVE_TITLE = (38, 45, 51)
+ACTIVE_LINE = (98, 110, 123)
+INACTIVE_TITLE = (27, 32, 37)
+INACTIVE_LINE = (58, 67, 76)
+INACTIVE_BUTTON = (88, 98, 108)
 
 COLORS = {
     "close": (255, 95, 87),
@@ -40,17 +40,17 @@ GLYPHS = {
 }
 
 MENU_GLYPH = [((-3.5, -1.5), (0.0, 2.0)), ((0.0, 2.0), (3.5, -1.5))]
-MENU_COLORS = {"active": (184, 190, 196), "inactive": (126, 137, 149), "prelight": (255, 255, 255), "pressed": (255, 98, 102)}
+MENU_COLORS = {"active": (214, 219, 224), "inactive": (138, 149, 161), "prelight": (255, 255, 255), "pressed": (255, 98, 102)}
 STATES = ("active", "inactive", "prelight", "pressed")
 
-THEMERC = """active_text_color=#e6e7e8
-inactive_text_color=#7e8995
-active_text_shadow_color=#191d22
-inactive_text_shadow_color=#191d22
-active_color_1=#20262a
-active_color_2=#20262a
-inactive_color_1=#191d22
-inactive_color_2=#191d22
+THEMERC = """active_text_color=#f4f6f7
+inactive_text_color=#8a95a1
+active_text_shadow_color=#262d33
+inactive_text_shadow_color=#1b2025
+active_color_1=#262d33
+active_color_2=#262d33
+inactive_color_1=#1b2025
+inactive_color_2=#1b2025
 button_offset=8
 button_spacing=2
 full_width_title=true
@@ -146,10 +146,8 @@ def flat(width, height, title, line, top=True, left=False, right=False, bottom=F
 
 def frame_images(title, line):
     images = {}
-    images["title-1"] = flat(3, HEIGHT, title, line, left=True)
-    for index in (2, 3, 4):
+    for index in (1, 2, 3, 4, 5):
         images["title-%d" % index] = flat(1, HEIGHT, title, line)
-    images["title-5"] = flat(3, HEIGHT, title, line, right=True)
     images["top-left"] = flat(3, HEIGHT, title, line, left=True)
     images["top-right"] = flat(3, HEIGHT, title, line, right=True)
     images["left"] = flat(BORDER, 1, title, line, top=False, left=True)

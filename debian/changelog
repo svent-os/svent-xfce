@@ -1,3 +1,19 @@
+svent-xfce (0.6.1) unstable; urgency=medium
+
+  * Fix the dotted marks around the window buttons: the repeated edge images
+    of the title bar no longer carry vertical lines.
+  * Raise the contrast of the window title bar, its border and the terminal
+    tab bar against the desktop and the terminal body.
+  * Draw the VPN icon as a plain white padlock with a dark keyhole.
+  * Use a block cursor in SventOS Terminal and keep it while kitty shell
+    integration is active.
+  * Reduce the terminal padding and anchor the text grid to the top left so
+    resizing the window does not move the first line.
+  * Highlight menu items with a neutral slate color and a red edge so the
+    red icons stay readable, without the blue outline from the base theme.
+
+ -- z1rov <fabian@zirov.net>  Thu, 03 Dec 2026 23:25:00 -0500
+
 svent-xfce (0.6.0) unstable; urgency=medium
 
   * Replace XFCE Terminal with a kitty-based SventOS Terminal titled

@@ -88,6 +88,23 @@ class WindowThemeTests(unittest.TestCase):
             red, green, blue = read_xpm(self.output / (button + '-inactive.xpm'))[2][center][center]
             self.assertLess(max(red, green, blue) - min(red, green, blue), 30)
 
+    def test_title_images_have_no_vertical_lines_to_tile(self):
+        for state in ('active', 'inactive'):
+            for index in range(1, 6):
+                width, height, rows = read_xpm(self.output / ('title-%d-%s.xpm' % (index, state)))
+                for row in rows:
+                    self.assertEqual(len(set(row)), 1, (index, state))
+
+    def test_buttons_blend_with_the_title_bar(self):
+        for state, title in (('active', theme.ACTIVE_TITLE), ('inactive', theme.INACTIVE_TITLE)):
+            for button in ('close', 'hide', 'maximize', 'menu'):
+                rows = read_xpm(self.output / ('%s-%s.xpm' % (button, state)))[2]
+                self.assertEqual(rows[0][0], title)
+                self.assertEqual(rows[-1][-1], title)
+        _, _, line = read_xpm(self.output / 'title-2-active.xpm')
+        self.assertEqual(line[1][0], theme.ACTIVE_TITLE)
+        self.assertGreater(sum(theme.ACTIVE_LINE), sum(theme.ACTIVE_TITLE) + 150)
+
     def test_session_uses_the_theme(self):
         text = (ROOT / 'skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml').read_text()
         self.assertIn('name="theme" type="string" value="SventOS"', text)
@@ -118,6 +135,12 @@ class TerminalTests(unittest.TestCase):
         text = (ROOT / 'share/xfce-terminal/kitty.conf').read_text()
         self.assertIn('hide_window_decorations no', text)
         self.assertIn('term xterm-256color', text)
+        self.assertIn('cursor_shape block', text)
+        self.assertNotIn('cursor_shape beam', text)
+        self.assertIn('placement_strategy top-left', text)
+        self.assertIn('shell_integration enabled no-cursor', text)
+        padding = re.search(r'^window_padding_width (\d+)(?: (\d+))?$', text, re.M)
+        self.assertLessEqual(max(int(value) for value in padding.groups() if value), 8)
         for line in text.splitlines():
             self.assertFalse(line.lstrip().startswith('#'))
 
@@ -135,10 +158,22 @@ class MenuTests(unittest.TestCase):
         self.assertNotIn('mugshot', text)
         self.assertIn('svent-terminal.desktop', text)
 
-    def test_vpn_icon_differs_from_a_plain_shield_check(self):
+    def test_vpn_icon_is_a_white_padlock_without_a_shield(self):
         text = (ROOT / 'panel/icons/vpn.svg').read_text()
         self.assertIn('<rect', text)
-        self.assertNotIn('M9 12l2 2 4-4', text)
+        self.assertIn('#FFFFFF', text)
+        self.assertNotIn('M12 2l8 4', text)
+        self.assertNotIn('#A3BE8C', text)
+        self.assertNotIn('metadata', text)
+
+    def test_menu_highlight_does_not_overlap_red_icons(self):
+        for path in ('skel/.config/xfce4/panel/svent-panel.css', 'panel/panel.css'):
+            text = (ROOT / path).read_text()
+            rule = re.search(r'menu menuitem:hover, menu menuitem:selected \{([^}]*)\}', text).group(1)
+            self.assertIn('background-color: #3a4651', rule)
+            self.assertIn('border-image: none', rule)
+            self.assertNotIn('#873c3b', rule)
+        self.assertEqual((ROOT / 'skel/.config/xfce4/panel/svent-panel.css').read_text(), (ROOT / 'panel/panel.css').read_text())
 
 
 class ScreenshotTests(unittest.TestCase):
