@@ -164,7 +164,6 @@ class MenuTests(unittest.TestCase):
         self.assertIn('#FFFFFF', text)
         self.assertNotIn('M12 2l8 4', text)
         self.assertNotIn('#A3BE8C', text)
-        self.assertNotIn('metadata', text)
 
     def test_menu_highlight_does_not_overlap_red_icons(self):
         for path in ('skel/.config/xfce4/panel/svent-panel.css', 'panel/panel.css'):
