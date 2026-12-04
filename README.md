@@ -1,6 +1,6 @@
 # Svent XFCE
 
-Version 0.6.2 uses an independent XFCE layout with a full-width dark top panel,
+Version 0.6.3 uses an independent XFCE layout with a full-width dark top panel,
 searchable Whisker Applications menu, Firefox ESR, file manager, SventOS
 Terminal, three miniature workspaces, IP, tray, audio, power and a HH:MM clock.
 Super and Super+D open the searchable menu. Desktop icons are disabled.
