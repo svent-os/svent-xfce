@@ -138,6 +138,7 @@ class TerminalTests(unittest.TestCase):
         self.assertIn('cursor_shape block', text)
         self.assertNotIn('cursor_shape beam', text)
         self.assertIn('placement_strategy top-left', text)
+        self.assertIn('resize_debounce_time 0 0', text)
         self.assertIn('shell_integration enabled no-cursor', text)
         padding = re.search(r'^window_padding_width (\d+)(?: (\d+))?$', text, re.M)
         self.assertLessEqual(max(int(value) for value in padding.groups() if value), 8)

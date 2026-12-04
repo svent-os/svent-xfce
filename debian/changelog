@@ -1,3 +1,11 @@
+svent-xfce (0.6.2) unstable; urgency=medium
+
+  * Redraw SventOS Terminal immediately while its window is resized so
+    maximizing no longer shows the old text grid shrunken before it fills
+    the new size.
+
+ -- z1rov <fabian@zirov.net>  Thu, 03 Dec 2026 23:40:00 -0500
+
 svent-xfce (0.6.1) unstable; urgency=medium
 
   * Fix the dotted marks around the window buttons: the repeated edge images
