@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+import os
+import shutil
+import sys
+from pathlib import Path
+
+CONFIG = "/usr/share/svent/xfce-terminal/kitty.conf"
+TITLE = "SventOS Terminal"
+WM_CLASS = "svent-terminal"
+
+
+def kitty_arguments(title=TITLE):
+    arguments = ["kitty", "--config", CONFIG, "--title", title, "--class", WM_CLASS]
+    base = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")))
+    personal = base / "svent" / "kitty.conf"
+    if personal.is_file():
+        arguments += ["--config", str(personal)]
+    return arguments
+
+
+def main():
+    if not shutil.which("kitty"):
+        print("SventOS Terminal requires kitty", file=sys.stderr)
+        return 127
+    os.execvp("kitty", kitty_arguments() + sys.argv[1:])
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

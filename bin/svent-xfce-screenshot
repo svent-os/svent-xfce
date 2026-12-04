@@ -2,9 +2,39 @@
 import argparse
 import datetime
 import os
-from pathlib import Path
+import shutil
 import subprocess
 import uuid
+from pathlib import Path
+
+PNG = b"\x89PNG\r\n\x1a\n"
+
+
+def flameshot_command(mode):
+    return ["flameshot", "full" if mode == "fullscreen" else "gui", "--raw"]
+
+
+def notify(title, body="", urgent=False, icon="applets-screenshooter"):
+    arguments = ["notify-send"]
+    arguments.append("--urgency=critical" if urgent else "--icon=" + icon)
+    subprocess.run(arguments + [title, body] if body else arguments + [title], check=False)
+
+
+def capture_with_flameshot(mode, image):
+    result = subprocess.run(flameshot_command(mode), capture_output=True)
+    if result.stdout.startswith(PNG):
+        image.write_bytes(result.stdout)
+        return 0
+    if result.returncode == 0 or b"abort" in result.stderr.lower():
+        return None
+    return result.returncode
+
+
+def capture_with_screenshooter(mode, image):
+    result = subprocess.run(["xfce4-screenshooter", "--" + mode, "--save", str(image)])
+    if not image.exists():
+        return None if result.returncode == 0 else result.returncode
+    return result.returncode
 
 
 def main():
@@ -17,18 +47,20 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     stamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     image = folder / ("SventOS_" + stamp + "_" + uuid.uuid4().hex[:8] + ".png")
-    capture = subprocess.run(["xfce4-screenshooter", "--" + options.mode, "--save", str(image)])
-    if not image.exists():
-        return capture.returncode
-    with image.open("rb") as stream:
-        valid = stream.read(8) == b"\x89PNG\r\n\x1a\n"
-    if capture.returncode or not valid:
-        image.unlink()
-        subprocess.run(["notify-send", "--urgency=critical", "Screenshot failed", "No valid PNG was saved"], check=False)
+    if options.mode != "window" and shutil.which("flameshot"):
+        status = capture_with_flameshot(options.mode, image)
+    else:
+        status = capture_with_screenshooter(options.mode, image)
+    if status is None:
+        return 0
+    valid = image.exists() and image.read_bytes()[:8] == PNG
+    if status or not valid:
+        image.unlink(missing_ok=True)
+        notify("Screenshot failed", "No valid PNG was saved", urgent=True)
         return 1
     copied = subprocess.run(["xclip", "-selection", "clipboard", "-t", "image/png", "-i", str(image)])
     title = "Screenshot saved and copied" if copied.returncode == 0 else "Screenshot saved; clipboard unavailable"
-    subprocess.run(["notify-send", "--icon=applets-screenshooter", title, str(image)], check=False)
+    notify(title, str(image))
     return copied.returncode
 
 

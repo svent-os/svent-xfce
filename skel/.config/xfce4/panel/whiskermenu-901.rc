@@ -17,4 +17,6 @@ position-search-alternate=true
 menu-width=520
 menu-height=560
 menu-opacity=100
-favorites=firefox-esr.desktop,xfce4-file-manager.desktop,xfce4-terminal.desktop,svent-xfce-backgrounds.desktop
+favorites=firefox-esr.desktop,xfce4-file-manager.desktop,svent-terminal.desktop,svent-xfce-backgrounds.desktop
+show-command-profile=false
+command-profile=xfce4-settings-manager

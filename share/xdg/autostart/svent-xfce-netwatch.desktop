@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SventOS Network Watch
+Exec=python3 /usr/share/svent/xfce-panel/netwatch.py
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

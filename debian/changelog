@@ -1,3 +1,19 @@
+svent-xfce (0.6.0) unstable; urgency=medium
+
+  * Replace XFCE Terminal with a kitty-based SventOS Terminal titled
+    "SventOS Terminal" and use it for launchers, shortcuts and tool terminals.
+  * Add the SventOS window theme with traffic-light buttons: red close,
+    yellow minimize and purple maximize, with a symbol shown on hover.
+  * Fix the Whisker menu profile button that failed to launch mugshot.
+  * Use a lock shield icon for VPN interfaces in the network badge.
+  * Capture screenshots with Flameshot: Super+S for the full screen and
+    Super+Shift+S to select a region, saved, copied and notified.
+  * Recover interfaces that stay without an address after a network change
+    through NetworkManager and let it manage ifupdown interfaces.
+  * Require svent-core 0.4.18 for per file type colors in ls output.
+
+ -- z1rov <fabian@zirov.net>  Thu, 03 Dec 2026 22:10:00 -0500
+
 svent-xfce (0.5.35) unstable; urgency=medium
 
   * Require the power-manager panel plugin when adding XFCE to an existing system.

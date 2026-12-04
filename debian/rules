@@ -4,6 +4,7 @@
 
 override_dh_auto_build:
 	python3 panel/generate.py
+	python3 panel/generate-theme.py
 
 override_dh_auto_test:
 	python3 -m unittest discover -s tests -v

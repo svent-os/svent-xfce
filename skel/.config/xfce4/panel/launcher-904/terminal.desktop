@@ -1,7 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Terminal
+Name=SventOS Terminal
 Icon=org.xfce.terminal
-Exec=xfce4-terminal
+Exec=svent-xfce-terminal
 Terminal=false
 StartupNotify=true
+StartupWMClass=svent-terminal

@@ -29,3 +29,11 @@ skel/.config/xfce-mimeapps.list etc/skel/.config/
 panel/observe-startup.py usr/share/svent/xfce-panel/
 bin/svent-xfce-screenshot usr/bin/
 share/xdg/autostart/svent-xfce-silent-input.desktop etc/xdg/autostart/
+bin/svent-xfce-terminal usr/bin/
+share/applications/svent-terminal.desktop usr/share/applications/
+share/xfce-terminal/kitty.conf usr/share/svent/xfce-terminal/
+share/themes/SventOS usr/share/themes/
+panel/netwatch.py usr/share/svent/xfce-panel/
+share/xdg/autostart/svent-xfce-netwatch.desktop etc/xdg/autostart/
+share/NetworkManager/10-svent-managed.conf etc/NetworkManager/conf.d/
+skel/.local/share/applications etc/skel/.local/share/

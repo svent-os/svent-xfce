@@ -23,6 +23,9 @@ PY
     mkdir -p "$home/.local/share/desktop-directories"
     cp -a /etc/skel/.local/share/desktop-directories/svent.directory "$home/.local/share/desktop-directories/"
     chown "$owner" "$home/.local" "$home/.local/share" "$home/.local/share/desktop-directories" "$home/.local/share/desktop-directories/svent.directory"
+    mkdir -p "$home/.local/share/applications"
+    cp -a /etc/skel/.local/share/applications/xfce4-terminal.desktop "$home/.local/share/applications/"
+    chown "$owner" "$home/.local/share/applications" "$home/.local/share/applications/xfce4-terminal.desktop"
     mkdir -p "$home/.config/autostart"
     cp -a /etc/skel/.config/autostart/svent-wallpaper.desktop /etc/skel/.config/autostart/svent-xfce-panel.desktop /etc/skel/.config/autostart/svent-xfce-shortcuts.desktop "$home/.config/autostart/"
     chown "$owner" "$home/.config/autostart" "$home/.config/autostart/svent-wallpaper.desktop" "$home/.config/autostart/svent-xfce-panel.desktop" "$home/.config/autostart/svent-xfce-shortcuts.desktop"
@@ -61,6 +64,9 @@ PY
     chown -R "$owner" "$home/.config/xfce4" "$home/.config/svent" 2>/dev/null || true
     rm -f "$home/.local/state/svent-xfce-panel.done" 2>/dev/null || true
   }
+  if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl reload NetworkManager >/dev/null 2>&1 || true
+  fi
   deploy /root "root:root"
   for home in /home/*; do
     [ -d "$home" ] || continue

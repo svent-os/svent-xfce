@@ -9,3 +9,5 @@ debian/files
 debian/debhelper-build-stamp
 debian/*.substvars
 debian/*.debhelper.log
+
+share/themes/SventOS/

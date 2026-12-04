@@ -6,6 +6,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+CONFIG = "/usr/share/svent/xfce-terminal/kitty.conf"
+WM_CLASS = "svent-terminal"
+
+
 def tool_command(arguments):
     args = list(arguments)
     if len(args) == 1:
@@ -13,6 +17,16 @@ def tool_command(arguments):
     if args and Path(args[0]).name == "svent-run":
         args = args[1:]
     return args
+
+
+def kitty_arguments(title):
+    arguments = ["kitty", "--config", CONFIG, "--title", title, "--class", WM_CLASS]
+    base = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")))
+    personal = base / "svent" / "kitty.conf"
+    if personal.is_file():
+        arguments += ["--config", str(personal)]
+    return arguments
+
 
 def main():
     arguments = sys.argv[1:]
@@ -31,13 +45,18 @@ def main():
         if not shutil.which(shell):
             shell = "/bin/bash"
         os.execv(shell, [shell, "-i"])
-        return
+        return 0
+    if not shutil.which("kitty"):
+        print("SventOS Terminal requires kitty", file=sys.stderr)
+        return 127
     command = tool_command(arguments)
     if not command:
-        os.execvp("xfce4-terminal", ["xfce4-terminal"])
-        return
+        os.execvp("kitty", kitty_arguments("SventOS Terminal"))
+        return 0
     script = str(Path(__file__).resolve())
-    os.execvp("xfce4-terminal", ["xfce4-terminal", "--disable-server", "--title", "SventOS Tools", "--execute", "python3", script, "--inside", *command])
+    os.execvp("kitty", kitty_arguments("SventOS Tools") + ["python3", script, "--inside", *command])
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
