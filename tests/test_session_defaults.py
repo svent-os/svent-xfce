@@ -112,14 +112,14 @@ class WindowThemeTests(unittest.TestCase):
 
 class TerminalTests(unittest.TestCase):
     def test_title_and_class(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_CONFIG_HOME': folder}):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_CONFIG_HOME': folder}), patch('os.access', return_value=False):
             arguments = terminal.kitty_arguments()
         self.assertEqual(arguments[0], 'kitty')
         self.assertEqual(arguments[arguments.index('--title') + 1], 'SventOS Terminal')
         self.assertEqual(arguments.count('--config'), 1)
 
     def test_personal_configuration_is_applied_last(self):
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_CONFIG_HOME': folder}):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_CONFIG_HOME': folder}), patch('os.access', return_value=False):
             (Path(folder) / 'svent').mkdir()
             (Path(folder) / 'svent/kitty.conf').write_text('font_size 13\n')
             arguments = terminal.kitty_arguments()
