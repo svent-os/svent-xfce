@@ -72,5 +72,6 @@ PY
     [ -d "$home" ] || continue
     deploy "$home" "$(basename "$home"):$(basename "$home")"
   done
+  /usr/bin/svent-xfce-kitty-setup || printf '[!] Kitty 0.43.1 could not be installed. Run sudo svent-xfce-kitty-setup later.\n' >&2
 fi
 #DEBHELPER#

@@ -39,3 +39,4 @@ share/NetworkManager/10-svent-managed.conf etc/NetworkManager/conf.d/
 skel/.local/share/applications etc/skel/.local/share/
 bin/xdg-terminal-exec usr/bin/
 share/xfce-terminal/kitty-scrollbar.conf usr/share/svent/xfce-terminal/
+bin/svent-xfce-kitty-setup usr/bin/

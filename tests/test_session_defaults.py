@@ -162,6 +162,16 @@ class TerminalTests(unittest.TestCase):
         for line in text.splitlines():
             self.assertFalse(line.lstrip().startswith('#'))
 
+    def test_modern_kitty_is_installed_by_the_package(self):
+        script = (ROOT / 'bin/svent-xfce-kitty-setup').read_text()
+        self.assertIn('/opt/svent-kitty-0.43.1', script)
+        self.assertIn('installer=version-0.43.1', script)
+        self.assertIn('svent-xfce-kitty-setup', (ROOT / 'debian/svent-xfce.postinst').read_text())
+        self.assertIn('bin/svent-xfce-kitty-setup usr/bin/', (ROOT / 'debian/install').read_text())
+        self.assertIn('curl', (ROOT / 'debian/control').read_text())
+        self.assertIn('scrollbar always', (ROOT / 'share/xfce-terminal/kitty-scrollbar.conf').read_text())
+        self.assertEqual(terminal.MODERN_KITTY, '/opt/svent-kitty-0.43.1/kitty.app/bin/kitty')
+
     def test_scrollbar_hugs_the_right_edge(self):
         text = (ROOT / 'share/xfce-terminal/kitty.conf').read_text()
         self.assertIn('window_padding_width 5 0 5 8', text)

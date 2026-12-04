@@ -1,3 +1,13 @@
+svent-xfce (0.6.5) unstable; urgency=medium
+
+  * Install kitty 0.43.1 under /opt/svent-kitty-0.43.1 during configuration
+    (shared with svent-bspwm) so the terminal gets a real scrollbar that can
+    be dragged with the mouse. svent-xfce-kitty-setup can be run again if the
+    download failed.
+  * Show the scrollbar whenever there is scrollback, a little wider.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 01:25:00 -0500
+
 svent-xfce (0.6.4) unstable; urgency=medium
 
   * Paint every menu, whisker menu and panel button highlight with the red
