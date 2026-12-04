@@ -142,10 +142,42 @@ class TerminalTests(unittest.TestCase):
         self.assertIn('tab_bar_background none', text)
         self.assertIn('tab_bar_margin_color none', text)
         self.assertIn('shell_integration enabled no-cursor', text)
-        padding = re.search(r'^window_padding_width (\d+)(?: (\d+))?$', text, re.M)
+        padding = re.search(r'^window_padding_width (\d+)(?: (\d+))?(?: (\d+))?(?: (\d+))?$', text, re.M)
         self.assertLessEqual(max(int(value) for value in padding.groups() if value), 8)
         for line in text.splitlines():
             self.assertFalse(line.lstrip().startswith('#'))
+
+    def test_modern_kitty_gets_the_attached_scrollbar(self):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {'XDG_CONFIG_HOME': folder}):
+            with patch('os.access', return_value=True):
+                arguments = terminal.kitty_arguments()
+                tool_arguments = tool_terminal.kitty_arguments('SventOS Tools')
+        self.assertEqual(arguments[0], terminal.MODERN_KITTY)
+        self.assertIn(terminal.SCROLLBAR_CONFIG, arguments)
+        self.assertEqual(tool_arguments[0], tool_terminal.MODERN_KITTY)
+        self.assertIn(tool_terminal.SCROLLBAR_CONFIG, tool_arguments)
+        text = (ROOT / 'share/xfce-terminal/kitty-scrollbar.conf').read_text()
+        self.assertIn('scrollbar_gap 0.0', text)
+        self.assertIn('scrollbar_handle_color #873c3b', text)
+        for line in text.splitlines():
+            self.assertFalse(line.lstrip().startswith('#'))
+
+    def test_scrollbar_hugs_the_right_edge(self):
+        text = (ROOT / 'share/xfce-terminal/kitty.conf').read_text()
+        self.assertIn('window_padding_width 5 0 5 8', text)
+
+    def test_tool_terminal_drops_launcher_flags(self):
+        self.assertEqual(tool_terminal.tool_command(['-e', 'svent-run', 'nmap', '-h']), ['nmap', '-h'])
+        self.assertEqual(tool_terminal.tool_command(['-x', 'nmap']), ['nmap'])
+        self.assertEqual(tool_terminal.tool_command(['svent-run', 'nmap']), ['nmap'])
+        self.assertEqual(tool_terminal.tool_command(['--', 'nmap -h']), ['nmap', '-h'])
+        self.assertEqual(tool_terminal.tool_command([]), [])
+
+    def test_glib_terminal_launcher_uses_the_tool_terminal(self):
+        text = (ROOT / 'bin/xdg-terminal-exec').read_text()
+        self.assertIn('exec /usr/bin/svent-xfce-tool-terminal "$@"', text)
+        self.assertIn('bin/xdg-terminal-exec usr/bin/', (ROOT / 'debian/install').read_text())
+        self.assertIn('share/xfce-terminal/kitty-scrollbar.conf usr/share/svent/xfce-terminal/', (ROOT / 'debian/install').read_text())
 
     def test_launchers_use_the_wrapper(self):
         for path in ('skel/.config/xfce4/panel/launcher-904/terminal.desktop', 'share/applications/svent-terminal.desktop', 'share/xfce4/helpers/svent-xfce-terminal.desktop'):
@@ -168,13 +200,14 @@ class MenuTests(unittest.TestCase):
         self.assertNotIn('M12 2l8 4', text)
         self.assertNotIn('#A3BE8C', text)
 
-    def test_menu_highlight_does_not_overlap_red_icons(self):
+    def test_highlight_is_red_without_a_side_bar(self):
         for path in ('skel/.config/xfce4/panel/svent-panel.css', 'panel/panel.css'):
             text = (ROOT / path).read_text()
             rule = re.search(r'menu menuitem:hover, menu menuitem:selected \{([^}]*)\}', text).group(1)
-            self.assertIn('background-color: #3a4651', rule)
+            self.assertIn('background-color: #873c3b', rule)
             self.assertIn('border-image: none', rule)
-            self.assertNotIn('#873c3b', rule)
+            self.assertNotIn('inset', text)
+            self.assertNotIn('#3a4651; color', text)
         self.assertEqual((ROOT / 'skel/.config/xfce4/panel/svent-panel.css').read_text(), (ROOT / 'panel/panel.css').read_text())
 
 

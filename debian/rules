@@ -11,5 +11,5 @@ override_dh_auto_test:
 
 override_dh_fixperms:
 	dh_fixperms
-	chmod 0755 debian/svent-xfce/usr/bin/svent-xfce-*
+	chmod 0755 debian/svent-xfce/usr/bin/svent-xfce-* debian/svent-xfce/usr/bin/xdg-terminal-exec
 	chmod 0755 debian/svent-xfce/etc/skel/.config/xfce4/xinitrc

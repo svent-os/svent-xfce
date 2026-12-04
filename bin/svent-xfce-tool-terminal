@@ -7,11 +7,21 @@ import sys
 from pathlib import Path
 
 CONFIG = "/usr/share/svent/xfce-terminal/kitty.conf"
+SCROLLBAR_CONFIG = "/usr/share/svent/xfce-terminal/kitty-scrollbar.conf"
+MODERN_KITTY = "/opt/svent-kitty-0.43.1/kitty.app/bin/kitty"
 WM_CLASS = "svent-terminal"
+
+
+def kitty_binary():
+    if os.access(MODERN_KITTY, os.X_OK):
+        return MODERN_KITTY
+    return "kitty"
 
 
 def tool_command(arguments):
     args = list(arguments)
+    while args and args[0] in ("-e", "-x", "--execute", "--"):
+        args = args[1:]
     if len(args) == 1:
         args = shlex.split(args[0])
     if args and Path(args[0]).name == "svent-run":
@@ -20,7 +30,10 @@ def tool_command(arguments):
 
 
 def kitty_arguments(title):
-    arguments = ["kitty", "--config", CONFIG, "--title", title, "--class", WM_CLASS]
+    arguments = [kitty_binary(), "--config", CONFIG]
+    if kitty_binary() == MODERN_KITTY:
+        arguments += ["--config", SCROLLBAR_CONFIG]
+    arguments += ["--title", title, "--class", WM_CLASS]
     base = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")))
     personal = base / "svent" / "kitty.conf"
     if personal.is_file():
@@ -46,15 +59,17 @@ def main():
             shell = "/bin/bash"
         os.execv(shell, [shell, "-i"])
         return 0
-    if not shutil.which("kitty"):
+    if not shutil.which(kitty_binary()):
         print("SventOS Terminal requires kitty", file=sys.stderr)
         return 127
     command = tool_command(arguments)
     if not command:
-        os.execvp("kitty", kitty_arguments("SventOS Terminal"))
+        arguments = kitty_arguments("SventOS Terminal")
+        os.execvp(arguments[0], arguments)
         return 0
     script = str(Path(__file__).resolve())
-    os.execvp("kitty", kitty_arguments("SventOS Tools") + ["python3", script, "--inside", *command])
+    arguments = kitty_arguments("SventOS Tools") + ["python3", script, "--inside", *command]
+    os.execvp(arguments[0], arguments)
     return 0
 
 

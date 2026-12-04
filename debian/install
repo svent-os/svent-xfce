@@ -37,3 +37,5 @@ panel/netwatch.py usr/share/svent/xfce-panel/
 share/xdg/autostart/svent-xfce-netwatch.desktop etc/xdg/autostart/
 share/NetworkManager/10-svent-managed.conf etc/NetworkManager/conf.d/
 skel/.local/share/applications etc/skel/.local/share/
+bin/xdg-terminal-exec usr/bin/
+share/xfce-terminal/kitty-scrollbar.conf usr/share/svent/xfce-terminal/

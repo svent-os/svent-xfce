@@ -1,3 +1,16 @@
+svent-xfce (0.6.4) unstable; urgency=medium
+
+  * Paint every menu, whisker menu and panel button highlight with the red
+    used across the distribution and drop the red side bar.
+  * Open tools launched from the desktop menu in the SventOS kitty terminal
+    through an xdg-terminal-exec launcher that GLib prefers over
+    xfce4-terminal, and ignore -e, -x and -- flags passed by launchers.
+  * Use the kitty 0.43 scrollbar when svent-kitty is installed: a wider red
+    handle attached to the window edge. Older kitty keeps its indicator, now
+    with no right padding so it touches the edge.
+
+ -- z1rov <fabian@zirov.net>  Fri, 04 Dec 2026 01:20:00 -0500
+
 svent-xfce (0.6.3) unstable; urgency=medium
 
   * Paint the terminal tab bar with the terminal background so the spare

@@ -1,16 +1,16 @@
 @import url("svent-thunar.css");
 .xfce4-panel { background-color: #1a1e21; color: #f0f2f3; border: 0; border-bottom: 1px solid #3a4651; font-family: Sans; font-size: 10pt; }
 .xfce4-panel button { background-image: none; background-color: transparent; color: #e6e7e8; border: 1px solid transparent; border-radius: 3px; box-shadow: none; padding: 2px 6px; }
-.xfce4-panel button:hover { background-color: #3a4651; }
-.xfce4-panel button:checked, .xfce4-panel button:active { background-color: #3a4651; border-color: #ff6266; }
+.xfce4-panel button:hover { background-color: #873c3b; }
+.xfce4-panel button:checked, .xfce4-panel button:active { background-color: #873c3b; border-color: #ff6266; }
 #whiskermenu-button { padding: 2px 10px; }
 #whiskermenu-window { background-color: #20262a; color: #e6e7e8; border: 1px solid #39424a; border-radius: 6px; }
 #whiskermenu-window entry { background-image: none; background-color: #15191d; color: #e6e7e8; border: 1px solid #48515a; border-radius: 5px; padding: 8px; margin: 8px; }
 #whiskermenu-window entry:focus { border-color: #ff6266; }
 #whiskermenu-window treeview, #whiskermenu-window scrolledwindow { background-color: #20262a; color: #e6e7e8; }
-#whiskermenu-window treeview:selected { background-color: #3a4651; color: #ffffff; box-shadow: inset 3px 0 0 #ff6266; }
+#whiskermenu-window treeview:selected { background-color: #873c3b; color: #ffffff; }
 #whiskermenu-window button { background-image: none; background-color: transparent; color: #e6e7e8; border: 0; border-radius: 4px; padding: 7px 10px; }
-#whiskermenu-window button:hover, #whiskermenu-window button:checked { background-color: #3a4651; box-shadow: inset 3px 0 0 #ff6266; }
+#whiskermenu-window button:hover, #whiskermenu-window button:checked { background-color: #873c3b; }
 
 .xfce4-panel wnck-pager { background-color: #424c58; color: #d8e0e8; border: 1px solid #657181; border-radius: 3px; }
 .xfce4-panel wnck-pager:hover { background-color: #607082; }
@@ -27,7 +27,7 @@ XfdesktopIconView.view:selected, XfdesktopIconView.view:selected:backdrop { back
 XfdesktopIconView.view.label:selected, XfdesktopIconView.view.label:selected:backdrop { background-color: #873c3b; color: #ffffff; }
 XfdesktopIconView.view .rubberband { background-color: rgba(255, 98, 102, 0.15); border: 1px solid #ff6266; }
 
-menu menuitem:hover, menu menuitem:selected { background-image: none; background-color: #3a4651; color: #ffffff; border-color: #3a4651; border-image: none; border-radius: 3px; box-shadow: inset 3px 0 0 #ff6266; outline: none; }
+menu menuitem:hover, menu menuitem:selected { background-image: none; background-color: #873c3b; color: #ffffff; border-color: #873c3b; border-image: none; border-radius: 3px; box-shadow: none; outline: none; }
 menu menuitem:hover image, menu menuitem:selected image { -gtk-icon-effect: highlight; }
 menu menuitem:hover label, menu menuitem:selected label { color: #ffffff; }
 treeview.view:selected { background-color: #873c3b; color: #ffffff; }
